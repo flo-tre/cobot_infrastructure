@@ -1,0 +1,54 @@
+repositories:
+  cobot_bringup:
+    type: git
+    url: https://github.com/flo-tre/cobot_bringup.git
+    version: main
+  cobot_description:
+    type: git
+    url: https://github.com/flo-tre/cobot_description.git
+    version: main
+  cobot_vizualization:
+    type: git
+    url: https://github.com/flo-tre/cobot_vizualization.git
+    version: main
+  cobot_camera_moveit_config:
+    type: git
+    url: https://github.com/flo-tre/cobot_camera_moveit_config.git
+    version: main
+  ur_ros2_description:
+    type: git
+    url: https://github.com/UniversalRobots/Universal_Robots_ROS2_Description.git
+    version: humble
+  ur_ros2_gazebo:
+    type: git
+    url: https://github.com/UniversalRobots/Universal_Robots_ROS2_Gazebo_Simulation.git
+    version: humble
+  ur_ros2_driver:
+    type: git
+    url: https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver.git
+    version: humble
+
+  # src/moveit2:
+  #   type: git
+  #   url: https://github.com/ros-planning/moveit2.git
+  #   version: humble
+  # src/moveit_msgs:
+  #   type: git
+  #   url: https://github.com/ros-planning/moveit_msgs.git
+  #   version: humble
+  # src/moveit_visual_tools:
+  #   type: git
+  #   url: https://github.com/ros-planning/moveit_visual_tools.git
+  #   version: master
+  # src/warehouse_ros_mongo:
+  #   type: git
+  #   url: https://github.com/ros-planning/warehouse_ros_mongo.git
+  #   version: ros2
+  # src/warehouse_ros_sqlite:
+  #   type: git
+  #   url: https://github.com/ros-planning/warehouse_ros_sqlite.git
+  #   version: ros2
+  # src/object_recognition_msgs:
+  #   type: git
+  #   url: https://github.com/ros-planning/object_recognition_msgs.git
+  #   version: ros2

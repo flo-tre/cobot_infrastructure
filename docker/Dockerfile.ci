@@ -1,0 +1,81 @@
+# CI image for automated builds and tests
+# Freezes a known-good environment and builds the workspace deterministically
+
+FROM cobot-base:humble AS env
+
+SHELL ["/bin/bash", "-c"]
+
+# Frozen environment: mirrors the proven dev setup
+RUN apt-get update && apt-get install -y \
+    # Visualization
+    ros-humble-rviz2 \
+    \
+    # Robot description & URDF tools
+    ros-humble-xacro \
+    ros-humble-sensor-msgs \
+    \
+    # Gazebo simulation
+    gazebo \
+    ros-humble-gazebo-ros \
+    ros-humble-gazebo-ros2-control \
+    ros-humble-gazebo-ros-pkgs \
+    ros-humble-joint-state-publisher-gui \
+    \
+    # ROS 2 control framework
+    ros-humble-ros2-control \
+    ros-humble-ros2-controllers \
+    ros-humble-gripper-controllers \
+    ros-humble-ur-msgs \
+    \
+    # MoveIt motion planning framework
+    ros-humble-moveit \
+    ros-humble-moveit-ros-visualization \
+    ros-humble-moveit-ros-planning \
+    ros-humble-moveit-ros-planning-interface \
+    \
+    # CI-only native dependencies
+    libglew-dev \
+    libomp-dev \
+    libmongoclient-dev \
+    \
+    && rm -rf /var/lib/apt/lists/*
+
+# ------------------------------------------------------------
+
+FROM env AS ci
+
+# Workspace setup for CI builds
+WORKDIR /ws
+
+# Inject source lockfile and import locked repositories
+COPY cobot_infrastructure/docker/app.lock.repos /ws/app.lock.repos
+RUN mkdir src && vcs import src < app.lock.repos
+
+# # Additional ROS message packages required for CI builds
+# RUN apt-get update && apt-get install -y \
+#     # Perception and object recognition
+#     ros-humble-object-recognition-msgs \
+#     \
+#     # MoveIt interfaces
+#     ros-humble-moveit-msgs \
+#     \
+#     && rm -rf /var/lib/apt/lists/*
+
+RUN apt-get update && apt-get install -y \
+    # Necessary for Universal_Robots_ROS2_Driver repo
+    ros-humble-ur-msgs \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install ROS package dependencies for the workspace, continue on errors
+RUN source /opt/ros/humble/setup.bash && \
+    rosdep install --from-paths src --ignore-src -r -y || true
+
+# Build workspace
+RUN source /opt/ros/humble/setup.bash && \
+    colcon build --merge-install --executor sequential
+
+# Source workspace setup on container startup
+RUN echo "source /ws/install/setup.bash" >> /etc/bash.bashrc
+
+# CMD ["bash", "source /ws/install/setup.bash"]
+CMD ["bash"]

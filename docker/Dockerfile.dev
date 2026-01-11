@@ -1,0 +1,41 @@
+# Development image for cobot.
+# Adds visualization, simulation, MoveIt, and developer convenience tools.
+
+FROM cobot-base:humble
+
+SHELL ["/bin/bash", "-c"]
+
+RUN apt-get update && apt-get install -y \
+    # Visualization
+    ros-humble-rviz2 \
+    \
+    # Robot description & URDF tools
+    ros-humble-xacro \
+    ros-humble-sensor-msgs \
+    \
+    # Gazebo simulation
+    gazebo \
+    ros-humble-gazebo-ros \
+    ros-humble-gazebo-ros2-control \
+    ros-humble-gazebo-ros-pkgs \
+    ros-humble-joint-state-publisher-gui \
+    \
+    # ROS 2 control framework
+    ros-humble-ros2-control \
+    ros-humble-ros2-controllers \
+    ros-humble-gripper-controllers \
+    \
+    # MoveIt motion planning framework
+    ros-humble-moveit \
+    \
+    # MoveIt additional visualization and tools (optional but useful)
+    ros-humble-moveit-ros-visualization \
+    ros-humble-moveit-ros-planning \
+    ros-humble-moveit-ros-planning-interface \
+    \
+    && rm -rf /var/lib/apt/lists/*
+
+# Developer convenience: source ROS setup in bashrc
+RUN echo "source /opt/ros/humble/setup.bash" >> /root/.bashrc
+
+CMD ["bash"]

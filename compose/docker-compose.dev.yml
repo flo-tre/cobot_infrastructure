@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  cobot-dev:
+    build:
+      context: ../..
+      dockerfile: cobot_infrastructure/docker/Dockerfile.dev
+    image: cobot-dev:humble
+    container_name: cobot-dev
+    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY}
+      - ROS_DOMAIN_ID=0
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - ../../:/ws
+    tty: true
+    stdin_open: true
+    profiles: ["dev"]
+
+  cobot-ci:
+    build:
+      context: ../..
+      dockerfile: cobot_infrastructure/docker/Dockerfile.ci
+    image: cobot-ci:humble
+    container_name: cobot-ci
+    environment:
+      - DISPLAY=${DISPLAY}
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    tty: true
+    stdin_open: true
+    profiles: ["ci"]
